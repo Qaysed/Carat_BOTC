@@ -114,6 +114,10 @@ class Game(commands.Cog):
 
             kibitz_channel = self.helper.get_kibitz_channel(game_number)
             await kibitz_channel.set_permissions(townsfolk_role, view_channel=False)
+
+            if self.helper.HideArchivesRole:
+                await game_channel.set_permissions(self.helper.HideArchivesRole, view_channel=False)
+
             await interaction.followup.send(
                 f"Game {game_number} successfully archived! Please drop the ST role at your soonest convenience."
             )

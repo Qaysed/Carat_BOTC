@@ -133,6 +133,11 @@ class Helper:
         except (KeyError, ValueError):
             self.ArchiveNotifyChannelId = None
             logging.warning("ARCHIVE_NOTIFY_CHANNEL_ID not set, archive notifications disabled")
+        try:
+            self.HideArchivesRole = get(self.Guild.roles, id=int(os.environ['HIDE_ARCHIVES_ROLE']))
+        except (KeyError, ValueError):
+            self.HideArchivesRole = None
+            logging.warning("HIDE_ARCHIVES_ROLE not set, continuing without this feature")
         self.StorageLocation = os.environ['STORAGE_LOCATION']
         self.OwnerId = int(os.environ['OWNER_ID'])
 
